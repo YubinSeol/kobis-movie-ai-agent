@@ -42,7 +42,6 @@
       gap: 18px;
     }
 
-    /* 극장 박스오피스 스타일 헤더 */
     .cinema-header {
       position: relative;
       background: linear-gradient(180deg, #1b1920 0%, #131217 100%);
@@ -107,7 +106,6 @@
       line-height: 1.5;
     }
 
-    /* 채팅/조회 영역 */
     .chat-box {
       background: var(--bg-panel);
       border: 1px solid var(--line-subtle);
@@ -171,11 +169,15 @@
       font-weight: 700;
     }
 
+    .bubble em {
+      color: var(--text-sub);
+      font-style: italic;
+    }
+
     .msg-row.user .bubble strong {
       color: #ffe89e;
     }
 
-    /* 입력 영역 */
     .input-area {
       display: flex;
       gap: 10px;
@@ -303,7 +305,9 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-      return escaped.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+      return escaped
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
     }
 
     function appendMessage(role, text) {

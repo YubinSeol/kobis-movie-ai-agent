@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOBIS 개봉일 기준 영화 관객수 AI 도우미</title>
+  <title>KOBIS 영화 정보 · 관객수 AI 도우미</title>
   <style>
     :root {
-      --bg-cinema: #0e0d10;
-      --bg-panel: #17151a;
-      --bg-card: #201d24;
-      --bg-user: #b8142b;
-      --bg-ai: #232028;
-      --text-main: #f5f2eb;
-      --text-sub: #d4cdc2;
+      --bg-cinema: #0b0b0e;
+      --bg-panel: #141419;
+      --bg-user: #c8142e;
+      --bg-ai: #1d1c23;
+      --text-main: #f4f2ee;
+      --text-sub: #c7c2b8;
       --accent-red: #e51937;
-      --accent-gold: #f4be50;
-      --border-subtle: rgba(244, 190, 80, 0.24);
-      --bulb-glow: #ffd27d;
+      --accent-gold: #dfb358;
+      --line-subtle: rgba(255, 255, 255, 0.1);
+      --line-gold: rgba(223, 179, 88, 0.28);
     }
 
     * {
@@ -29,10 +28,10 @@
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 50% 0%, rgba(244, 190, 80, 0.14), transparent 42%),
-        radial-gradient(circle at 15% 20%, rgba(229, 25, 55, 0.12), transparent 35%),
-        linear-gradient(180deg, #131116 0%, var(--bg-cinema) 100%);
-      padding: 24px 16px 40px;
+        radial-gradient(ellipse 75% 38% at 50% 0%, rgba(229, 25, 55, 0.18), transparent 68%),
+        radial-gradient(ellipse 55% 28% at 80% 8%, rgba(223, 179, 88, 0.1), transparent 65%),
+        linear-gradient(180deg, #100f14 0%, var(--bg-cinema) 100%);
+      padding: 28px 16px 44px;
     }
 
     .container {
@@ -43,91 +42,78 @@
       gap: 18px;
     }
 
-    /* 영화관 마키(Marquee) 감성 헤더 */
-    .marquee-header {
+    /* 극장 박스오피스 스타일 헤더 */
+    .cinema-header {
       position: relative;
-      background: linear-gradient(180deg, #241f27 0%, #18151b 100%);
-      border: 1px solid rgba(244, 190, 80, 0.35);
-      border-radius: 18px;
-      padding: 22px 24px 20px;
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      background: linear-gradient(180deg, #1b1920 0%, #131217 100%);
+      border: 1px solid var(--line-subtle);
+      border-top: 3px solid var(--accent-red);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
     }
 
-    .bulb-strip {
+    .top-meta {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 0 4px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .bulb {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--bulb-glow);
-      box-shadow: 0 0 8px var(--bulb-glow), 0 0 16px rgba(244, 190, 80, 0.65);
-      opacity: 0.9;
-      flex-shrink: 0;
-    }
-
-    .cinema-badge {
+    .boxoffice-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(229, 25, 55, 0.18);
-      border: 1px solid rgba(229, 25, 55, 0.5);
-      color: #ff8a9b;
-      font-size: 12px;
+      background: rgba(229, 25, 55, 0.16);
+      border: 1px solid rgba(229, 25, 55, 0.45);
+      color: #ff8c9d;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
-    .cinema-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-gold);
-      box-shadow: 0 0 8px var(--accent-gold);
+    .screen-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      opacity: 0.9;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(22px, 3.2vw, 30px);
+      margin: 0 0 14px;
+      font-size: clamp(22px, 3vw, 29px);
+      font-weight: 800;
       line-height: 1.28;
       letter-spacing: -0.02em;
-      color: #fffaf0;
+      color: #faf8f5;
     }
 
-    h1 span.gold {
+    h1 .accent {
       color: var(--accent-gold);
     }
 
-    /* 게이지 착시를 없앤 고정 안내 바 */
-    .summary-bar {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(244, 190, 80, 0.22);
-      border-radius: 10px;
-      padding: 11px 15px;
+    .board-info {
+      background: #0e0d12;
+      border: 1px solid var(--line-gold);
+      border-radius: 8px;
+      padding: 11px 14px;
       font-size: 13.5px;
       color: var(--text-sub);
       line-height: 1.5;
     }
 
-    /* 채팅/조회 메인 박스 */
+    /* 채팅/조회 영역 */
     .chat-box {
       background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      border: 1px solid var(--line-subtle);
+      border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -158,7 +144,7 @@
 
     .bubble {
       max-width: 82%;
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 13px 16px;
       font-size: 14.5px;
       line-height: 1.62;
@@ -167,17 +153,17 @@
     }
 
     .msg-row.user .bubble {
-      background: linear-gradient(135deg, var(--accent-red) 0%, #9e0f24 100%);
+      background: linear-gradient(135deg, var(--accent-red) 0%, #9c0e23 100%);
       color: #ffffff;
-      border-bottom-right-radius: 4px;
-      box-shadow: 0 6px 18px rgba(229, 25, 55, 0.28);
+      border-bottom-right-radius: 3px;
+      box-shadow: 0 6px 18px rgba(229, 25, 55, 0.25);
     }
 
     .msg-row.assistant .bubble {
       background: var(--bg-ai);
       color: var(--text-main);
-      border: 1px solid rgba(244, 190, 80, 0.18);
-      border-bottom-left-radius: 4px;
+      border: 1px solid var(--line-subtle);
+      border-bottom-left-radius: 3px;
     }
 
     .bubble strong {
@@ -186,7 +172,7 @@
     }
 
     .msg-row.user .bubble strong {
-      color: #fff2a6;
+      color: #ffe89e;
     }
 
     /* 입력 영역 */
@@ -194,17 +180,17 @@
       display: flex;
       gap: 10px;
       align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
     }
 
     .prompt-input {
       flex: 1;
       height: 46px;
       padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid rgba(244, 190, 80, 0.28);
-      background: #110f14;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0c10;
       color: var(--text-main);
       font-size: 14px;
       outline: none;
@@ -212,18 +198,18 @@
     }
 
     .prompt-input::placeholder {
-      color: #8f8796;
+      color: #8b8694;
     }
 
     .prompt-input:focus {
       border-color: var(--accent-gold);
-      box-shadow: 0 0 0 3px rgba(244, 190, 80, 0.16);
+      box-shadow: 0 0 0 3px rgba(223, 179, 88, 0.14);
     }
 
     button {
       height: 46px;
       padding: 0 18px;
-      border-radius: 11px;
+      border-radius: 9px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -237,9 +223,9 @@
     }
 
     .btn-send {
-      background: linear-gradient(135deg, #f01e3c 0%, #c4122c 100%);
+      background: linear-gradient(135deg, #eb1c3b 0%, #bd102a 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(229, 25, 55, 0.35);
+      box-shadow: 0 4px 14px rgba(229, 25, 55, 0.3);
     }
 
     .btn-send:hover {
@@ -247,13 +233,13 @@
     }
 
     .btn-reset {
-      background: #2b2730;
+      background: #232229;
       color: var(--text-sub);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .btn-reset:hover {
-      background: #36313d;
+      background: #2d2b35;
       color: var(--text-main);
     }
 
@@ -277,20 +263,14 @@
 </head>
 <body>
   <div class="container">
-    <header class="marquee-header">
-      <div class="bulb-strip" aria-hidden="true">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <header class="cinema-header">
+      <div class="top-meta">
+        <span class="boxoffice-tag">KOBIS BOX OFFICE · AI AGENT</span>
+        <span class="screen-label">CINEMA ANALYTICS</span>
       </div>
-      <div class="cinema-badge">
-        <span class="dot"></span>
-        <span>KOBIS BOX OFFICE · AI ASSISTANT</span>
-      </div>
-      <h1>KOBIS 개봉일 기준 영화 관객수 <span class="gold">AI 도우미</span></h1>
-      <div id="summaryBar" class="summary-bar">
-        KOBIS 개봉일 기준 영화 관객수 요약 데이터 기반 질의응답 · 영화 검색 및 기간별 통계 조회
+      <h1>KOBIS 영화 정보 · 관객수 <span class="accent">AI 도우미</span></h1>
+      <div id="summaryBar" class="board-info">
+        영화별 관객수·기본 정보 검색 및 기간별 통계 조회
       </div>
     </header>
 
@@ -302,7 +282,7 @@
           id="promptInput"
           class="prompt-input"
           type="text"
-          placeholder="예: 전체 일평균 관객수는 얼마인가요? 또는 2026-02-01부터 2026-02-10까지 합계는?"
+          placeholder="예: 오디세이 관객수 알려줘 또는 2026-02-01부터 2026-02-10까지 관객수 합계는?"
           autocomplete="off"
         />
         <button type="submit" class="btn-send">전송</button>

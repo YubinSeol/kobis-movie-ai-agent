@@ -12,10 +12,10 @@
       --bg-user: #b8142b;
       --bg-ai: #232028;
       --text-main: #f5f2eb;
-      --text-sub: #c6bfb5;
+      --text-sub: #d4cdc2;
       --accent-red: #e51937;
       --accent-gold: #f4be50;
-      --border-subtle: rgba(244, 190, 80, 0.22);
+      --border-subtle: rgba(244, 190, 80, 0.24);
       --bulb-glow: #ffd27d;
     }
 
@@ -110,12 +110,12 @@
       color: var(--accent-gold);
     }
 
+    /* 게이지 착시를 없앤 고정 안내 바 */
     .summary-bar {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-red);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 190, 80, 0.22);
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 11px 15px;
       font-size: 13.5px;
       color: var(--text-sub);
       line-height: 1.5;
@@ -290,7 +290,7 @@
       </div>
       <h1>KOBIS 개봉일 기준 영화 관객수 <span class="gold">AI 도우미</span></h1>
       <div id="summaryBar" class="summary-bar">
-        데이터 정보를 불러오는 중입니다...
+        KOBIS 개봉일 기준 영화 관객수 요약 데이터 기반 질의응답 · 영화 검색 및 기간별 통계 조회
       </div>
     </header>
 
@@ -338,7 +338,6 @@
       return bubble;
     }
 
-    // 기존 백엔드(/api/summary, /api/chat, /api/reset 등) 경로에 맞춰 사용하세요.
     async function loadSummary() {
       try {
         const res = await fetch("/api/summary");

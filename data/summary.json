@@ -1,0 +1,41 @@
+{
+  "title": "KOBIS 개봉일 기준 영화 관객수 분석",
+  "period": "2024-12-11 ~ 2026-09-30",
+  "count": 137,
+  "total_records": 1000,
+  "available_columns": [
+    "NO",
+    "MOVIE_NM",
+    "DRCTR_NM",
+    "MAKR_NM",
+    "INCME_CMPNY_NM",
+    "DISTB_CMPNY_NM",
+    "OPN_DE",
+    "MOVIE_TY_NM",
+    "MOVIE_STLE_NM",
+    "NLTY_NM",
+    "TOT_SCRN_CO",
+    "SALES_PRICE",
+    "VIEWNG_NMPR_CO",
+    "SEOUL_SALES_PRICE",
+    "SEOUL_VIEWNG_NMPR_CO",
+    "GENRE_NM",
+    "GRAD_NM",
+    "MOVIE_SDIV_NM",
+    "open_date"
+  ],
+  "metrics": {
+    "total": 108303256,
+    "daily_mean": 790534.72,
+    "daily_max": {
+      "date": "2026-02-04",
+      "value": 17354352
+    },
+    "daily_min": {
+      "date": "2026-04-09",
+      "value": 113
+    }
+  },
+  "trend": [],
+  "observations": []
+}
